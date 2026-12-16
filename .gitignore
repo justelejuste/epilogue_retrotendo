@@ -12,3 +12,9 @@ Export/sliced_*/
 *.blend
 *.blend1
 Renders/
+
+# Boot animation: 4K frames, redone with "python software/generate/make_frames.py"
+software/generate/frames_4k/
+
+# Playback is Epilogue software: download it from epilogue.co, never commit it
+software/playback/*.flatpak

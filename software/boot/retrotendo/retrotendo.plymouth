@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=Retrotendo
+Description=Retrotendo console boot: Pikachu runs through the scene of the front panel.
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/retrotendo
+ScriptFile=/usr/share/plymouth/themes/retrotendo/retrotendo.script

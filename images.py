@@ -48,8 +48,10 @@ def tint(name):
     return TINTS.get(name, (170, 170, 170))
 
 
-def render(objects, az, el, file, size=(1500, 1050), ss=2):
-    """objects = [(triangles, colour)]. az: turn around Z from the front; el: camera elevation (degrees)."""
+def render(objects, az, el, file, size=(1500, 1050), ss=2, fit=None):
+    """objects = [(triangles, colour)]. az: turn around Z from the front; el: camera elevation (degrees).
+    fit = (scale in px/mm, centre (x, y, z) in mm): same framing for every frame of an animation.
+    file = None: returns the image instead of saving it."""
     a, e = np.radians(az), np.radians(el)
     d = np.array([np.sin(a) * np.cos(e), -np.cos(a) * np.cos(e), np.sin(e)])       # towards the camera
     r = np.array([np.cos(a), np.sin(a), 0.0])
@@ -57,11 +59,15 @@ def render(objects, az, el, file, size=(1500, 1050), ss=2):
     light = d + 0.55 * u - 0.45 * r
     light /= np.linalg.norm(light)
     W, H = size[0] * ss, size[1] * ss
-    every = np.concatenate([t for t, _ in objects])
-    px, py = every @ r, every @ u
-    sc = min((W * 0.92) / (px.max() - px.min()), (H * 0.92) / (py.max() - py.min()))
-    ox = W / 2 - sc * (px.max() + px.min()) / 2
-    oy = H / 2 + sc * (py.max() + py.min()) / 2
+    if fit:
+        sc, centre = fit[0] * ss, np.array(fit[1])
+        ox, oy = W / 2 - sc * (centre @ r), H / 2 + sc * (centre @ u)
+    else:
+        every = np.concatenate([t for t, _ in objects])
+        px, py = every @ r, every @ u
+        sc = min((W * 0.92) / (px.max() - px.min()), (H * 0.92) / (py.max() - py.min()))
+        ox = W / 2 - sc * (px.max() + px.min()) / 2
+        oy = H / 2 + sc * (py.max() + py.min()) / 2
     zbuf = np.full((H, W), -1e9)
     img = np.empty((H, W, 3), dtype=np.float32)
     img[:] = (247, 247, 244)
@@ -108,6 +114,8 @@ def render(objects, az, el, file, size=(1500, 1050), ss=2):
         line[A] |= t
     img[line] = img[line] * 0.25
     out = Image.fromarray(np.clip(img, 0, 255).astype(np.uint8)).resize(size, Image.LANCZOS)
+    if file is None:
+        return out
     out.save(OUTPUT / file)
     print("  ", file)
 

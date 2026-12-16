@@ -4,7 +4,7 @@ A 3D-printed retro living-room console: a mini-PC (BTC B250C motherboard, Celero
 
 The case is fully parametric: every dimension lives in a single Python file, and scripts rebuild the parts, check them, prepare the print project and draw the diagrams.
 
-![The closed console](guide_images/view_closed.png)
+![The console turning](guide_images/console_spin.gif)
 
 > *[Version française](README.fr.md)*
 
@@ -16,6 +16,7 @@ The case is fully parametric: every dimension lives in a single Python file, and
 - [Printing](#printing)
 - [Assembly](#assembly)
 - [Wiring](#wiring)
+- [Software](#software)
 - [Changing dimensions](#changing-dimensions)
 - [The scripts](#the-scripts)
 - [Dimensions still to measure](#dimensions-still-to-measure)
@@ -45,6 +46,7 @@ The case is fully parametric: every dimension lives in a single Python file, and
 ├── export_3mf.py                    5-plate Bambu Studio project, optional slicing
 ├── check_gcode.py                   compares the G-code with the model and reports filled-in holes
 ├── images.py                        images for the guide (rendered without Blender)
+├── spin_gif.py                      turntable GIF of the console for this README
 ├── diagram_*.py                     diagrams for the guide
 ├── decor_shapes.py                  front decoration redrawn as curves
 ├── decor_only.py                    variant: the black decoration alone, on its own plate
@@ -56,6 +58,7 @@ The case is fully parametric: every dimension lives in a single Python file, and
 ├── measurements.html                form listing the dimensions to measure on your hardware
 ├── PROMPT_blender.md                instructions for Blender renders from the STL files
 ├── requirements.txt                 Python libraries
+├── software/                        console software: Playback, boot animation, jingle (see Software)
 ├── settings/
 │   └── project_settings_P1S.config  base Bambu Studio settings (P1S, 0.4 mm nozzle)
 ├── Export/
@@ -139,7 +142,7 @@ Everything you need apart from the printer. The references are the ones used for
 
 ### For the first boot
 
-An HDMI screen, a USB keyboard and mouse, and a USB stick to install the system of your choice on the SSD. This repository doesn't cover software.
+An HDMI screen, a USB keyboard and mouse, and a USB stick to install Debian 13 on the SSD (see [Software](#software)).
 
 ## Printing
 
@@ -235,6 +238,57 @@ The wiring diagram is at the end of [assembly_guide.html](assembly_guide.html). 
 
 ![Connecting to F_USB2](guide_images/F_USB2_wiring.png)
 
+## Software
+
+The console runs **Debian 13 (GNOME)** and boots straight into **Epilogue Playback**, full screen, with its own boot animation and jingle. Everything is in [`software/`](software/).
+
+![Boot animation](guide_images/boot_animation.gif)
+
+### What happens at power-on
+
+1. Motherboard logo, then GRUB stays invisible: its background is already the first frame of the animation.
+2. Plymouth plays the animation at 2560 × 1440: Pikachu runs through the scene of the front panel, stops, and RETROTENDO is written above him. The end loops until the system is ready.
+3. A small service plays the 8-bit jingle as soon as the HDMI sound is ready, and starts the animation at that very moment, so picture and sound stay in sync.
+4. GDM logs the user in automatically into a GNOME Kiosk session. Its first action shows the title frame, so no grey screen appears while Playback loads.
+5. Playback opens full screen. If it is closed, it starts again.
+
+### Installing
+
+1. Install Debian 13 with the GNOME desktop on the SSD, with a normal user account (for example `retrotendo`).
+2. Download the Linux version (Flatpak) of Playback from [Epilogue's site](https://www.epilogue.co/support/getting-started/linux-setup) and put the `.flatpak` file in `software/playback/`.
+3. Copy the `software` folder to the console (USB stick), plug in both Operators, and, from the user's account:
+   ```
+   sudo sh install_all.sh
+   ```
+4. Reboot.
+
+`install_all.sh` runs the scripts below in order. Each one can also be run on its own, and run again safely.
+
+| Script | What it does | Undo |
+|---|---|---|
+| `playback/install_playback.sh` | Installs Playback (Flatpak), USB rules for the Operators (`/etc/udev/rules.d/99-epilogue.rules`) and the `dialout` group, a GNOME Kiosk session whose only program is Playback (`~/.local/bin/gnome-kiosk-script`), and automatic login in GDM | `sudo sh install_playback.sh --remove` |
+| `boot/install_boot.sh` | Plymouth theme `retrotendo` (41 frames + script), `quiet splash`, initramfs | `sudo sh uninstall_boot.sh` |
+| `boot/quiet_grub.sh` | Hidden GRUB menu (hold Shift or press Esc to show it), first frame as background, graphics mode kept, `i915.fastboot` | restore `/etc/default/grub.before-quiet-grub`, then `sudo update-grub` |
+| `sound/install_jingle.sh` | `retrotendo-jingle` systemd service: finds the connected HDMI output, plays the jingle, signals Plymouth. `DEVICE=plughw:0,3` forces an output (see `aplay -l`) | `sudo systemctl disable retrotendo-jingle` |
+| `kiosk/install_kiosk.sh` | Run **without sudo**. Transition screen (`retrotendo-screen.py`), Playback full screen (`window-config.ini`), useless desktop programs no longer start | `sh install_kiosk.sh --remove` |
+
+Good to know:
+
+- The USB IDs of the GB Operator come from Epilogue's guide. Those of the SN Operator are read with `lsusb` while the script runs: plug it in first, or run `install_playback.sh` again later.
+- Black screen or text instead of the animation: `echo i915 | sudo tee -a /etc/initramfs-tools/modules`, then `sudo update-initramfs -u`.
+- To reach the desktop again, for maintenance: `sudo sh install_playback.sh --remove`, then reboot. Or press Ctrl+Alt+F3 for a text console.
+- The animation is made for a 2560 × 1440 screen. On another screen Plymouth scales it to fill the screen. To make it at another resolution, change `W2, H2` in `make_frames.py` and the size in `kiosk/window-config.ini` and `retrotendo-screen.py`.
+
+### Remaking the animation, the jingle and the video
+
+| Script | Produces |
+|---|---|
+| `generate/make_frames.py` | From `boot_source.gif`: each frame traced as curves (`vectorize.py`, Potrace), redrawn sharp in 4K (`frames_4k/`) and at 2560 × 1440 (`boot/retrotendo/`), the RETROTENDO title in pixel art, the Plymouth script, and `kiosk/background.png`. About 2 minutes. Needs `pip install potracer` |
+| `generate/make_jingle.py` | `sound/retrotendo_jingle.wav`: original 8-bit jingle (square and triangle waves, noise), 4.1 s, timed on the animation |
+| `generate/encode_video.py` | `generate/Retrotendo_boot_4K.mp4`: the 4K frames and the jingle in one video, 30 frames/s. Run with `blender -b --factory-startup -P encode_video.py` (Blender does the encoding, no ffmpeg needed) |
+
+The source GIF was made with an image generator, then cleaned up and redrawn by these scripts.
+
 ## Changing dimensions
 
 ### The principle
@@ -307,6 +361,7 @@ Open **`measurements.html`** in a browser. For each dimension to measure, the fo
 | `export_3mf.py` | `Export/Retrotendo_v2_fixed_P1S.3mf` | Orients the parts and applies the PETG settings. With `--slice`: slices with Bambu Studio, then runs `check_gcode.py` |
 | `check_gcode.py` | report on screen | Rebuilds each G-code layer and compares it with the model. Exit code 1 if a hole is filled in |
 | `images.py` | `guide_images/*.png` | Overall views and assembly steps, rendered without Blender |
+| `spin_gif.py` | `guide_images/console_spin.gif` | The console turning on itself, rendered with the same renderer (about 3 minutes) |
 | `diagram_closing.py`, `diagram_screws.py`, `diagram_screwdriver.py`, `diagram_merge.py` | `guide_images/*.png` | Diagrams for the guide. Run `diagram_merge.py` after slicing |
 | `decor_shapes.py`, `decor_only.py` | `Export/Decor_clean.stl`, `Export/Decor_clean_P1S.3mf` | The front decoration redrawn as curves suited to a 0.4 mm nozzle, printed alone in black |
 | `drill_guides.py` | `Export/Drill_guides_P1S.3mf` | Guides to reopen, straight, the holes of a bottom printed from files dated before 30/11/2026 |
@@ -356,4 +411,4 @@ Three layouts were compared before choosing this one (`layouts/`). Compared with
 
 ## Trademarks
 
-A personal project with no connection to Nintendo, The Pokémon Company or Epilogue. SN Operator and GB Operator are Epilogue products. Super Nintendo and Game Boy are Nintendo trademarks. The front decoration silhouette is inspired by a Pokémon character: it is fan art, so replace it with your own (`silhouette.png`) if you distribute or sell the console.
+A personal project with no connection to Nintendo, The Pokémon Company or Epilogue. SN Operator and GB Operator are Epilogue products. Super Nintendo and Game Boy are Nintendo trademarks. The front decoration silhouette is inspired by a Pokémon character: it is fan art, so replace it with your own (`silhouette.png`) if you distribute or sell the console. The same goes for the boot animation (`software/generate/boot_source.gif`).

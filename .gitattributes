@@ -7,3 +7,11 @@
 *.png binary
 *.step -text -diff
 *.config -text -diff
+*.gif binary
+*.mp4 binary
+*.wav binary
+# Scripts run on the console (Linux): always LF line endings, even in a Windows checkout
+*.sh text eol=lf
+*.script text eol=lf
+*.plymouth text eol=lf
+*.ini text eol=lf

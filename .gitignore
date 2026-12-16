@@ -2,13 +2,13 @@
 __pycache__/
 *.pyc
 
-# Tranchage : se refait avec « python export_3mf.py --tranche » (40 Mo de G-code)
-Export/tranche/
-Export/tranche_*/
+# Slicing: redone with "python export_3mf.py --slice" (40 MB of G-code)
+Export/sliced/
+Export/sliced_*/
 *.gcode
 *_log.txt
 
-# Rendus Blender (PROMPT_blender.md)
+# Blender renders (PROMPT_blender.md)
 *.blend
 *.blend1
-Rendus/
+Renders/

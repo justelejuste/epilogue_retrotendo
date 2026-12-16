@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Retrotendo v2: measurements</title>
+<style>
+:root { --bg:#f3f4f1; --surface:#fff; --fg:#1d2421; --muted:#5d6762; --line:#d5d9d3; --accent:#e0a800;
+  --pcb:#1f2a24; --pcb2:#3c4a42; --mark:#d9480f; --ok:#2f7d4f; }
+@media (prefers-color-scheme: dark) { :root { --bg:#141917; --surface:#1c2320; --fg:#e8ece9; --muted:#9aa59f;
+  --line:#2f3a35; --accent:#f2c230; --pcb:#0e1411; --pcb2:#34443b; --mark:#ff7a45; --ok:#5fc48a; color-scheme:dark } }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--fg); font:15px/1.5 "Segoe UI",system-ui,sans-serif; padding:24px 16px 60px; }
+.wrap { max-width:1250px; margin:0 auto; }
+h1 { font-size:26px; margin:0 0 4px; }
+p.intro { color:var(--muted); margin:0 0 18px; max-width:80ch; }
+.cols { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.05fr); gap:22px; align-items:start; }
+@media (max-width:950px) { .cols { grid-template-columns:minmax(0,1fr); } .diagram { position:static !important; } }
+.diagram { position:sticky; top:12px; background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:14px; }
+.diagram h2 { font-size:15px; margin:10px 0 6px; }
+.diagram svg { width:100%; height:auto; display:block; }
+fieldset { border:1px solid var(--line); border-radius:12px; background:var(--surface); padding:10px 16px 14px; margin:0 0 16px; min-width:0; }
+legend { font-weight:700; font-size:16px; padding:0 6px; }
+.item { display:grid; grid-template-columns:34px minmax(0,1fr); gap:4px 10px; padding:9px 0; border-top:1px dashed var(--line); }
+.item:first-of-type { border-top:0; }
+.num { font:600 13px Consolas,monospace; color:#fff; background:var(--mark); border-radius:50%; width:28px; height:28px; display:grid; place-items:center; }
+.title { font-weight:600; }
+.title small { display:block; font-weight:400; color:var(--muted); font-size:12.5px; }
+.fields { grid-column:2; display:flex; flex-wrap:wrap; gap:8px 10px; align-items:end; }
+label { display:grid; gap:2px; font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:.04em; }
+input { width:84px; font:14px Consolas,monospace; padding:6px 7px; border:1px solid var(--line); border-radius:7px; background:var(--bg); color:var(--fg); }
+input.wide { width:230px; }
+input.ok { border-color:var(--ok); }
+input:focus-visible { outline:2px solid var(--accent); outline-offset:1px; }
+.bar { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin:6px 0 10px; }
+button { font:600 14px "Segoe UI",sans-serif; padding:9px 14px; border-radius:8px; border:1px solid var(--fg); background:var(--fg); color:var(--bg); cursor:pointer; }
+button.sec { background:transparent; color:var(--fg); }
+#status { font-size:13px; color:var(--ok); }
+textarea { width:100%; min-height:150px; font:12px Consolas,monospace; border:1px solid var(--line); border-radius:8px; background:var(--bg); color:var(--fg); padding:8px; }
+.l { font:10px "Segoe UI",sans-serif; fill:#cfd8d2; }
+.a { font:10px Consolas,monospace; fill:var(--fg); }
+.p circle { fill:var(--mark); } .p text { font:600 10px Consolas,monospace; fill:#fff; text-anchor:middle; dominant-baseline:central; }
+.c { fill:none; stroke:var(--fg); stroke-width:1; } .cf { fill:var(--pcb2); stroke:var(--fg); stroke-width:1; }
+.d { stroke:var(--mark); stroke-width:1; fill:none; marker-start:url(#f); marker-end:url(#f); }
+.t { font:10px "Segoe UI",sans-serif; fill:var(--fg); }
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Retrotendo v2: missing measurements</h1>
+<p class="intro">Each measurement has a letter, marked on the diagrams. All dimensions are in mm (calipers or ruler).
+Fill in what you can: what you type is kept in this browser. When you're done, click <b>Copy the measurements</b> and paste the text into your notes, an issue, or your coding assistant.
+Measurements marked ★ can change the case: do them first.</p>
+
+<div class="cols">
+<div class="diagram">
+<h2>Motherboard seen from above (u = from the port edge, v = along the edge, from the 12 risers)</h2>
+<svg viewBox="-40 -30 540 420" role="img" aria-label="Diagram of the motherboard with the measurement letters">
+<defs><marker id="f" viewBox="0 0 6 6" refX="3" refY="3" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L6 3L0 6z" fill="var(--mark)"/></marker></defs>
+<!-- scale 2 px/mm; x = v*2; y = u*2; port edge at the top -->
+<rect x="0" y="0" width="460" height="350" rx="4" fill="var(--pcb)" stroke="var(--pcb2)" stroke-width="2"/>
+<text class="a" x="0" y="-18">v = 0</text><text class="a" x="425" y="-18">v = 230</text>
+<text class="a" x="-36" y="10">u = 0</text><text class="a" x="-38" y="348">u = 175</text>
+<text class="a" x="170" y="-18">port edge (back of the console)</text>
+<!-- risers -->
+<rect x="0" y="4" width="36" height="212" fill="#2d4f8a"/><text class="l" x="4" y="120" transform="rotate(-90 14 120)">12 risers</text>
+<!-- ports -->
+<g fill="#8a8f8c"><rect x="182.9" y="-6" width="34.2" height="34"/><rect x="224.5" y="-6" width="27" height="34"/><rect x="264.5" y="-6" width="27" height="34"/><rect x="381.6" y="-6" width="30.8" height="22"/><rect x="423.7" y="-6" width="28.6" height="30"/></g>
+<text class="l" x="186" y="14">RJ45</text><text class="l" x="226" y="14">USB3</text><text class="l" x="266" y="14">USB2</text><text class="l" x="383" y="10">HDMI</text><text class="l" x="426" y="14">PS/2</text>
+<!-- cooler -->
+<rect x="211" y="73" width="190" height="190" rx="8" fill="none" stroke="#9fb3a8" stroke-dasharray="4 3"/><circle cx="306" cy="168" r="80" fill="none" stroke="#9fb3a8"/>
+<text class="l" x="275" y="172">cooler (I)</text>
+<!-- chipset -->
+<rect x="20" y="235" width="80" height="90" fill="#55606a"/><text class="l" x="34" y="284">chipset</text>
+<!-- RAM -->
+<rect x="150" y="286" width="270" height="11" fill="#3f6b4b"/><rect x="150" y="304" width="270" height="11" fill="#3f6b4b"/><text class="l" x="160" y="295">RAM (H)</text>
+<!-- ATX24 + pico -->
+<rect x="278" y="320" width="104" height="20" fill="#c9c2a4"/><text x="290" y="334" style="font:10px 'Segoe UI';fill:#222">24-pin + PicoPSU</text>
+<!-- P4 -->
+<rect x="383" y="25" width="24" height="26" fill="#c9c2a4"/>
+<!-- SATA -->
+<rect x="190" y="322" width="76" height="22" fill="#7a3b3b"/><text class="l" x="196" y="337">SATA ?</text>
+<!-- holes -->
+<g fill="none" stroke="#e0a800" stroke-width="2"><circle cx="40" cy="18" r="5"/><circle cx="448" cy="66" r="5"/><circle cx="448.8" cy="331" r="5"/><circle cx="130" cy="331.4" r="5"/><circle cx="39.4" cy="330.8" r="5"/></g>
+<!-- unknown areas -->
+<rect x="296" y="2" width="82" height="40" fill="none" stroke="var(--mark)" stroke-dasharray="3 3"/>
+<rect x="40" y="170" width="120" height="60" fill="none" stroke="var(--mark)" stroke-dasharray="3 3"/>
+<!-- markers -->
+<g class="p">
+<g><circle cx="40" cy="38" r="9"/><text x="40" y="38">A</text></g>
+<g><circle cx="330" cy="356" r="9"/><text x="330" y="356">B</text></g>
+<g><circle cx="337" cy="22" r="9"/><text x="337" y="22">C</text></g>
+<g><circle cx="120" cy="366" r="9"/><text x="120" y="366">E</text></g>
+<g><circle cx="150" cy="366" r="9"/><text x="150" y="366">F</text></g>
+<g><circle cx="228" cy="356" r="9"/><text x="228" y="356">G</text></g>
+<g><circle cx="436" cy="300" r="9"/><text x="436" y="300">H</text></g>
+<g><circle cx="306" cy="140" r="9"/><text x="306" y="140">I</text></g>
+<g><circle cx="100" cy="200" r="9"/><text x="100" y="200">Q</text></g>
+<g><circle cx="395" cy="62" r="9"/><text x="395" y="62">R</text></g>
+</g>
+<text class="a" x="96" y="388">E, F: where are they? (positions unknown)</text>
+</svg>
+
+<h2>Operators, seen from above and from the front (J = SN, K = GB)</h2>
+<svg viewBox="0 0 520 190" role="img" aria-label="Dimensions of the Operator slot">
+<rect class="c" x="20" y="20" width="300" height="76"/><rect class="cf" x="60" y="44" width="220" height="30"/>
+<path class="d" d="M20 58H60"/><text class="t" x="28" y="54">J1</text>
+<path class="d" d="M60 108H280"/><text class="t" x="160" y="122">J2 (length of the slot)</text>
+<path class="d" d="M300 20V44"/><text class="t" x="304" y="36">J3</text>
+<path class="d" d="M290 44V74"/><text class="t" x="262" y="62">J4</text>
+<text class="t" x="20" y="14">top of the Operator: face with the USB-C socket at the top of the drawing</text>
+<path d="M150 20v-8h14v8" class="c"/><text class="t" x="170" y="12" style="font-size:9px">USB-C</text>
+<rect class="c" x="360" y="40" width="140" height="56"/><rect class="cf" x="392" y="84" width="20" height="8" rx="3"/>
+<path class="d" d="M360 104H402"/><text class="t" x="362" y="118">J5</text>
+<path class="d" d="M430 88V96"/><text class="t" x="436" y="92">J6</text>
+<text class="t" x="360" y="34">large face with the socket</text>
+<text class="t" x="20" y="150">J1: from the end of the Operator to the start of the slot · J3: from the "socket" face to the edge of the slot</text>
+<text class="t" x="20" y="166">J4: width of the slot · J5: from the end to the centre of the socket (which end?) · J6: centre of the socket to the bottom</text>
+<text class="t" x="20" y="182">Same letters K1 to K6 for the GB Operator.</text>
+</svg>
+
+<h2>Small parts</h2>
+<svg viewBox="0 0 520 150" role="img" aria-label="Dimensions of the barrel socket, the button and the PicoPSU">
+<!-- barrel socket -->
+<rect class="cf" x="20" y="40" width="14" height="40"/><rect class="c" x="34" y="48" width="40" height="24"/><rect class="c" x="74" y="52" width="30" height="16"/>
+<rect class="c" x="40" y="36" width="10" height="48"/>
+<path class="d" d="M34 92H74"/><text class="t" x="40" y="106">C2</text><path class="d" d="M112 48V72"/><text class="t" x="116" y="64">C1 Ø</text>
+<path class="d" d="M56 36V84" style="stroke-dasharray:2 2"/><text class="t" x="30" y="30">C3 nut</text><path class="d" d="M34 124H104"/><text class="t" x="52" y="138">C4 (behind the wall)</text>
+<text class="t" x="20" y="14">12 V barrel socket</text>
+<!-- button -->
+<rect class="cf" x="200" y="36" width="10" height="48" rx="3"/><rect class="c" x="210" y="44" width="60" height="32"/><rect class="c" x="218" y="34" width="10" height="52"/><rect class="c" x="270" y="52" width="14" height="6"/><rect class="c" x="270" y="62" width="14" height="6"/>
+<path class="d" d="M210 96H284"/><text class="t" x="226" y="110">L1 (behind the front)</text><text class="t" x="196" y="28">L2 nut</text>
+<text class="t" x="200" y="14">16 mm button</text>
+<!-- pico -->
+<rect class="c" x="350" y="110" width="150" height="6"/><rect class="cf" x="390" y="92" width="70" height="18"/><rect class="c" x="392" y="30" width="66" height="62"/>
+<path class="d" d="M476 30V110"/><text class="t" x="480" y="74">B1</text><path class="d" d="M392 22H458"/><text class="t" x="414" y="16">B2</text>
+<text class="t" x="350" y="130">board surface</text><text class="t" x="350" y="144">B1: from the board surface to the highest point</text>
+</svg>
+</div>
+
+<form id="form">
+<div class="bar"><button type="button" id="copy">Copy the measurements</button><button type="button" class="sec" id="clear">Clear everything</button><span id="status"></span></div>
+
+<fieldset><legend>Motherboard</legend>
+<div class="item"><span class="num">A</span><div class="title">Diameter of the mounting holes<small>One of the 5 holes of the board.</small></div>
+ <div class="fields"><label>Ø<input name="A"></label></div></div>
+<div class="item"><span class="num">B</span><div class="title">★ PicoPSU plugged into the 24-pin connector<small>B1: from the board surface to the highest point. B2: width. B3: thickness with its components. B4: length of the barrel socket cable. B5: length of the SATA cable.</small></div>
+ <div class="fields"><label>B1<input name="B1"></label><label>B2<input name="B2"></label><label>B3<input name="B3"></label><label>B4<input name="B4"></label><label>B5<input name="B5"></label></div></div>
+<div class="item"><span class="num">E</span><div class="title">★ Internal USB 2.0 headers (2 × 5 pins)<small>Centre of F_USB2 then of its neighbour: u and v. Height of the pins.</small></div>
+ <div class="fields"><label>E1 u<input name="E1u"></label><label>E1 v<input name="E1v"></label><label>E2 u<input name="E2u"></label><label>E2 v<input name="E2v"></label><label>height<input name="Eh"></label></div></div>
+<div class="item"><span class="num">F</span><div class="title">Front-panel header (PWR_SW, PLED, HDLED)<small>Centre: u and v.</small></div>
+ <div class="fields"><label>u<input name="Fu"></label><label>v<input name="Fv"></label></div></div>
+<div class="item"><span class="num">G</span><div class="title">SATA ports<small>Area taken: u and v at start and end, height. Do the plugs go in from above or from the front?</small></div>
+ <div class="fields"><label>u start<input name="Gu0"></label><label>u end<input name="Gu1"></label><label>v start<input name="Gv0"></label><label>v end<input name="Gv1"></label><label>height<input name="Gh"></label><label>direction<input name="Gdir" class="wide" placeholder="from above / from the front"></label></div></div>
+<div class="item"><span class="num">H</span><div class="title">RAM stick fitted<small>v at the start and end of the stick, and its top above the board.</small></div>
+ <div class="fields"><label>v start<input name="Hv0"></label><label>v end<input name="Hv1"></label><label>top<input name="Hh"></label></div></div>
+<div class="item"><span class="num">I</span><div class="title">★ Cooler fitted<small>I1: from the board surface to the top of the fan. I2, I3: u of the edge nearest the ports, and of the opposite edge.</small></div>
+ <div class="fields"><label>I1<input name="I1"></label><label>I2<input name="I2"></label><label>I3<input name="I3"></label></div></div>
+<div class="item"><span class="num">Q</span><div class="title">★ Tallest component in the front left area<small>Area u 85 to 175, v 20 to 80 (above the chipset, where the keystone sockets arrive). Height above the board, and what it is.</small></div>
+ <div class="fields"><label>height<input name="Qh"></label><label>what<input name="Qwhat" class="wide"></label></div></div>
+<div class="item"><span class="num">R</span><div class="title">★ Tallest component between the USB 2.0 and HDMI ports<small>Area u 0 to 25, v 148 to 189 (the 12 V socket sits above it). Height above the board.</small></div>
+ <div class="fields"><label>height<input name="Rh"></label><label>what<input name="Rwhat" class="wide"></label></div></div>
+</fieldset>
+
+<fieldset><legend>Power and front</legend>
+<div class="item"><span class="num">C</span><div class="title">★ PicoPSU female barrel socket<small>C1: thread diameter. C2: thread length. C3: nut, across flats. C4: total length behind the wall.</small></div>
+ <div class="fields"><label>C1<input name="C1"></label><label>C2<input name="C2"></label><label>C3<input name="C3"></label><label>C4<input name="C4"></label></div></div>
+<div class="item"><span class="num">L</span><div class="title">★ 16 mm push button<small>L1: length behind the front, terminals included. L2: nut, across flats. L3: diameter of the visible collar. L4: maximum panel thickness.</small></div>
+ <div class="fields"><label>L1<input name="L1"></label><label>L2<input name="L2"></label><label>L3<input name="L3"></label><label>L4<input name="L4"></label></div></div>
+<div class="item"><span class="num">S</span><div class="title">Keystone socket pushed fully home<small>How far does it stick out in front of the front face? (v1: 1.5)</small></div>
+ <div class="fields"><label>protrusion<input name="S"></label></div></div>
+<div class="item"><span class="num">M</span><div class="title">Plug of the HOTNOW cables<small>Moulding: width, thickness, length (without the metal part).</small></div>
+ <div class="fields"><label>width<input name="M1"></label><label>thickness<input name="M2"></label><label>length<input name="M3"></label></div></div>
+</fieldset>
+
+<fieldset><legend>Operators and cartridges</legend>
+<div class="item"><span class="num">J</span><div class="title">★ SN Operator<small>See the diagram. J5: say from which end (socket facing you: left or right).</small></div>
+ <div class="fields"><label>J1<input name="J1"></label><label>J2<input name="J2"></label><label>J3<input name="J3"></label><label>J4<input name="J4"></label><label>J5<input name="J5"></label><label>end<input name="J5b" placeholder="left/right"></label><label>J6<input name="J6"></label></div></div>
+<div class="item"><span class="num">K</span><div class="title">★ GB Operator<small>Same dimensions.</small></div>
+ <div class="fields"><label>K1<input name="K1"></label><label>K2<input name="K2"></label><label>K3<input name="K3"></label><label>K4<input name="K4"></label><label>K5<input name="K5"></label><label>end<input name="K5b" placeholder="left/right"></label><label>K6<input name="K6"></label></div></div>
+<div class="item"><span class="num">P</span><div class="title">Cartridges<small>The widest of your SNES cartridges (US ones are wider): width and thickness. GB cartridge: width and thickness.</small></div>
+ <div class="fields"><label>SNES w.<input name="P1"></label><label>SNES t.<input name="P2"></label><label>GB w.<input name="P3"></label><label>GB t.<input name="P4"></label></div></div>
+</fieldset>
+
+<fieldset><legend>USB and hardware</legend>
+<div class="item"><span class="num">D</span><div class="title">★ Internal USB hub<small>Model, then length, width, thickness. Where does its cable come out, and how long is it? Is it powered?</small></div>
+ <div class="fields"><label>model<input name="Dm" class="wide"></label><label>length<input name="D1"></label><label>width<input name="D2"></label><label>thick.<input name="D3"></label><label>cable<input name="D4"></label><label>powered<input name="D5" placeholder="yes/no"></label></div></div>
+<div class="item"><span class="num">N</span><div class="title">M3 heat-set inserts<small>Outer diameter and length. Leave empty if you don't have them yet.</small></div>
+ <div class="fields"><label>outer Ø<input name="N1"></label><label>length<input name="N2"></label></div></div>
+<div class="item"><span class="num">O</span><div class="title">M3 screws you have<small>The lengths available, and the head type.</small></div>
+ <div class="fields"><label>lengths<input name="O" class="wide" placeholder="6, 8, 12, 16, 30…"></label></div></div>
+</fieldset>
+
+<textarea id="output" readonly placeholder="The measurements appear here when you click &quot;Copy the measurements&quot;."></textarea>
+</form>
+</div>
+</div>
+<script>
+const KEY = "retrotendo_v2_measurements";
+const fields = [...document.querySelectorAll("#form input")];
+let data = {};
+try { data = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) {}
+function mark(i) { i.classList.toggle("ok", i.value.trim() !== ""); }
+fields.forEach(i => { if (data[i.name]) i.value = data[i.name]; mark(i);
+  i.addEventListener("input", () => { data[i.name] = i.value; mark(i);
+    try { localStorage.setItem(KEY, JSON.stringify(data)); } catch (e) {} }); });
+function text() {
+  const lines = ["Retrotendo v2 measurements (mm)"];
+  fields.forEach(i => { if (i.value.trim()) lines.push(i.name + " = " + i.value.trim()); });
+  const empty = fields.filter(i => !i.value.trim()).map(i => i.name);
+  if (empty.length) lines.push("Not measured: " + empty.join(", "));
+  return lines.join("\n");
+}
+document.getElementById("copy").addEventListener("click", async () => {
+  const t = text(); document.getElementById("output").value = t;
+  const status = document.getElementById("status");
+  try { await navigator.clipboard.writeText(t); status.textContent = "Copied: paste it wherever you need it."; }
+  catch (e) { document.getElementById("output").select(); status.textContent = "Selected: press Ctrl+C."; }
+});
+document.getElementById("clear").addEventListener("click", () => {
+  if (!confirm("Clear every value?")) return;
+  fields.forEach(i => { i.value = ""; mark(i); }); data = {};
+  try { localStorage.removeItem(KEY); } catch (e) {}
+});
+</script>
+</body>
+</html>

@@ -1,245 +1,245 @@
 {
- "unite": "mm",
- "repere": "X largeur, Y profondeur (facade a Y negatif), Z hauteur, sol a Z = 0",
- "pieces": [
+ "unit": "mm",
+ "axes": "X width, Y depth (front at negative Y), Z height, floor at Z = 0",
+ "parts": [
   {
-   "nom": "Dessous",
-   "fichier": "Dessous.stl",
-   "couleur": "noir",
-   "moitie": "dessous"
+   "name": "Bottom",
+   "file": "Bottom.stl",
+   "colour": "black",
+   "half": "bottom"
   },
   {
-   "nom": "Dessus",
-   "fichier": "Dessus.stl",
-   "couleur": "jaune",
-   "moitie": "dessus"
+   "name": "Top",
+   "file": "Top.stl",
+   "colour": "yellow",
+   "half": "top"
   },
   {
-   "nom": "Support_SN_et_SSD",
-   "fichier": "Support_SN_et_SSD.stl",
-   "couleur": "noir",
-   "moitie": "dessus"
+   "name": "Support_SN_and_SSD",
+   "file": "Support_SN_and_SSD.stl",
+   "colour": "black",
+   "half": "top"
   },
   {
-   "nom": "Support_GB_et_hub",
-   "fichier": "Support_GB_et_hub.stl",
-   "couleur": "noir",
-   "moitie": "dessus"
+   "name": "Support_GB_and_hub",
+   "file": "Support_GB_and_hub.stl",
+   "colour": "black",
+   "half": "top"
   },
   {
-   "nom": "Dessus_noir",
-   "fichier": "Dessus_noir.stl",
-   "couleur": "noir",
-   "moitie": "dessus"
+   "name": "Top_black",
+   "file": "Top_black.stl",
+   "colour": "black",
+   "half": "top"
   },
   {
-   "nom": "PanneauScene_jaune",
-   "fichier": "PanneauScene_jaune.stl",
-   "couleur": "jaune",
-   "moitie": "dessus"
+   "name": "ScenePanel_yellow",
+   "file": "ScenePanel_yellow.stl",
+   "colour": "yellow",
+   "half": "top"
   },
   {
-   "nom": "PanneauScene_noir",
-   "fichier": "PanneauScene_noir.stl",
-   "couleur": "noir",
-   "moitie": "dessus"
+   "name": "ScenePanel_black",
+   "file": "ScenePanel_black.stl",
+   "colour": "black",
+   "half": "top"
   },
   {
-   "nom": "Bague_power_noire",
-   "fichier": "Bague_power_noire.stl",
-   "couleur": "noir",
-   "moitie": "dessus"
+   "name": "Power_ring_black",
+   "file": "Power_ring_black.stl",
+   "colour": "black",
+   "half": "top"
   },
   {
-   "nom": "Capuchon_power_jaune",
-   "fichier": "Capuchon_power_jaune.stl",
-   "couleur": "jaune",
-   "moitie": "dessus"
+   "name": "Power_cap_yellow",
+   "file": "Power_cap_yellow.stl",
+   "colour": "yellow",
+   "half": "top"
   },
   {
-   "nom": "Capuchon_power_noir",
-   "fichier": "Capuchon_power_noir.stl",
-   "couleur": "noir",
-   "moitie": "dessus"
+   "name": "Power_cap_black",
+   "file": "Power_cap_black.stl",
+   "colour": "black",
+   "half": "top"
   }
  ],
- "composants": [
+ "components": [
   {
-   "nom": "Carte",
-   "fichier": "composants/Carte.stl",
-   "categorie": "materiel",
-   "moitie": "dessous"
+   "name": "Board",
+   "file": "components/Board.stl",
+   "category": "hardware",
+   "half": "bottom"
   },
   {
-   "nom": "Port_RJ45",
-   "fichier": "composants/Port_RJ45.stl",
-   "categorie": "materiel",
-   "moitie": "dessous"
+   "name": "Port_RJ45",
+   "file": "components/Port_RJ45.stl",
+   "category": "hardware",
+   "half": "bottom"
   },
   {
-   "nom": "Port_USB3",
-   "fichier": "composants/Port_USB3.stl",
-   "categorie": "materiel",
-   "moitie": "dessous"
+   "name": "Port_USB3",
+   "file": "components/Port_USB3.stl",
+   "category": "hardware",
+   "half": "bottom"
   },
   {
-   "nom": "Port_USB2",
-   "fichier": "composants/Port_USB2.stl",
-   "categorie": "materiel",
-   "moitie": "dessous"
+   "name": "Port_USB2",
+   "file": "components/Port_USB2.stl",
+   "category": "hardware",
+   "half": "bottom"
   },
   {
-   "nom": "Port_HDMI",
-   "fichier": "composants/Port_HDMI.stl",
-   "categorie": "materiel",
-   "moitie": "dessous"
+   "name": "Port_HDMI",
+   "file": "components/Port_HDMI.stl",
+   "category": "hardware",
+   "half": "bottom"
   },
   {
-   "nom": "Port_PS2",
-   "fichier": "composants/Port_PS2.stl",
-   "categorie": "materiel",
-   "moitie": "dessous"
+   "name": "Port_PS2",
+   "file": "components/Port_PS2.stl",
+   "category": "hardware",
+   "half": "bottom"
   },
   {
-   "nom": "Ventirad",
-   "fichier": "composants/Ventirad.stl",
-   "categorie": "materiel",
-   "moitie": "dessous"
+   "name": "Cooler",
+   "file": "components/Cooler.stl",
+   "category": "hardware",
+   "half": "bottom"
   },
   {
-   "nom": "Chipset",
-   "fichier": "composants/Chipset.stl",
-   "categorie": "materiel",
-   "moitie": "dessous"
+   "name": "Chipset",
+   "file": "components/Chipset.stl",
+   "category": "hardware",
+   "half": "bottom"
   },
   {
-   "nom": "ATX24",
-   "fichier": "composants/ATX24.stl",
-   "categorie": "materiel",
-   "moitie": "dessous"
+   "name": "ATX24",
+   "file": "components/ATX24.stl",
+   "category": "hardware",
+   "half": "bottom"
   },
   {
-   "nom": "PicoPSU",
-   "fichier": "composants/PicoPSU.stl",
-   "categorie": "materiel",
-   "moitie": "dessous"
+   "name": "PicoPSU",
+   "file": "components/PicoPSU.stl",
+   "category": "hardware",
+   "half": "bottom"
   },
   {
-   "nom": "P4",
-   "fichier": "composants/P4.stl",
-   "categorie": "materiel",
-   "moitie": "dessous"
+   "name": "P4",
+   "file": "components/P4.stl",
+   "category": "hardware",
+   "half": "bottom"
   },
   {
-   "nom": "RAM",
-   "fichier": "composants/RAM.stl",
-   "categorie": "materiel",
-   "moitie": "dessous"
+   "name": "RAM",
+   "file": "components/RAM.stl",
+   "category": "hardware",
+   "half": "bottom"
   },
   {
-   "nom": "Risers",
-   "fichier": "composants/Risers.stl",
-   "categorie": "materiel",
-   "moitie": "dessous"
+   "name": "Risers",
+   "file": "components/Risers.stl",
+   "category": "hardware",
+   "half": "bottom"
   },
   {
-   "nom": "SATA",
-   "fichier": "composants/SATA.stl",
-   "categorie": "materiel",
-   "moitie": "dessous"
+   "name": "SATA",
+   "file": "components/SATA.stl",
+   "category": "hardware",
+   "half": "bottom"
   },
   {
-   "nom": "SN_Operator",
-   "fichier": "composants/SN_Operator.stl",
-   "categorie": "materiel",
-   "moitie": "dessus"
+   "name": "SN_Operator",
+   "file": "components/SN_Operator.stl",
+   "category": "hardware",
+   "half": "top"
   },
   {
-   "nom": "GB_Operator",
-   "fichier": "composants/GB_Operator.stl",
-   "categorie": "materiel",
-   "moitie": "dessus"
+   "name": "GB_Operator",
+   "file": "components/GB_Operator.stl",
+   "category": "hardware",
+   "half": "top"
   },
   {
-   "nom": "Fiche_USBC_SN_G",
-   "fichier": "composants/Fiche_USBC_SN_G.stl",
-   "categorie": "fiche",
-   "moitie": "dessus"
+   "name": "Plug_USBC_SN_L",
+   "file": "components/Plug_USBC_SN_L.stl",
+   "category": "plug",
+   "half": "top"
   },
   {
-   "nom": "Fiche_USBC_SN_D",
-   "fichier": "composants/Fiche_USBC_SN_D.stl",
-   "categorie": "fiche",
-   "moitie": "dessus"
+   "name": "Plug_USBC_SN_R",
+   "file": "components/Plug_USBC_SN_R.stl",
+   "category": "plug",
+   "half": "top"
   },
   {
-   "nom": "Fiche_USBC_GB_G",
-   "fichier": "composants/Fiche_USBC_GB_G.stl",
-   "categorie": "fiche",
-   "moitie": "dessus"
+   "name": "Plug_USBC_GB_L",
+   "file": "components/Plug_USBC_GB_L.stl",
+   "category": "plug",
+   "half": "top"
   },
   {
-   "nom": "Fiche_USBC_GB_D",
-   "fichier": "composants/Fiche_USBC_GB_D.stl",
-   "categorie": "fiche",
-   "moitie": "dessus"
+   "name": "Plug_USBC_GB_R",
+   "file": "components/Plug_USBC_GB_R.stl",
+   "category": "plug",
+   "half": "top"
   },
   {
-   "nom": "SSD",
-   "fichier": "composants/SSD.stl",
-   "categorie": "materiel",
-   "moitie": "dessus"
+   "name": "SSD",
+   "file": "components/SSD.stl",
+   "category": "hardware",
+   "half": "top"
   },
   {
-   "nom": "Fiches_SATA",
-   "fichier": "composants/Fiches_SATA.stl",
-   "categorie": "fiche",
-   "moitie": "dessus"
+   "name": "Plugs_SATA",
+   "file": "components/Plugs_SATA.stl",
+   "category": "plug",
+   "half": "top"
   },
   {
-   "nom": "Hub",
-   "fichier": "composants/Hub.stl",
-   "categorie": "materiel",
-   "moitie": "dessus"
+   "name": "Hub",
+   "file": "components/Hub.stl",
+   "category": "hardware",
+   "half": "top"
   },
   {
-   "nom": "Keystone_1",
-   "fichier": "composants/Keystone_1.stl",
-   "categorie": "materiel",
-   "moitie": "dessous"
+   "name": "Keystone_1",
+   "file": "components/Keystone_1.stl",
+   "category": "hardware",
+   "half": "bottom"
   },
   {
-   "nom": "Fiche_HOTNOW_1",
-   "fichier": "composants/Fiche_HOTNOW_1.stl",
-   "categorie": "fiche",
-   "moitie": "dessous"
+   "name": "Plug_HOTNOW_1",
+   "file": "components/Plug_HOTNOW_1.stl",
+   "category": "plug",
+   "half": "bottom"
   },
   {
-   "nom": "Keystone_2",
-   "fichier": "composants/Keystone_2.stl",
-   "categorie": "materiel",
-   "moitie": "dessous"
+   "name": "Keystone_2",
+   "file": "components/Keystone_2.stl",
+   "category": "hardware",
+   "half": "bottom"
   },
   {
-   "nom": "Fiche_HOTNOW_2",
-   "fichier": "composants/Fiche_HOTNOW_2.stl",
-   "categorie": "fiche",
-   "moitie": "dessous"
+   "name": "Plug_HOTNOW_2",
+   "file": "components/Plug_HOTNOW_2.stl",
+   "category": "plug",
+   "half": "bottom"
   },
   {
-   "nom": "Bouton_power",
-   "fichier": "composants/Bouton_power.stl",
-   "categorie": "materiel",
-   "moitie": "dessus"
+   "name": "Power_button",
+   "file": "components/Power_button.stl",
+   "category": "hardware",
+   "half": "top"
   },
   {
-   "nom": "Jack_12V",
-   "fichier": "composants/Jack_12V.stl",
-   "categorie": "materiel",
-   "moitie": "dessous"
+   "name": "Jack_12V",
+   "file": "components/Jack_12V.stl",
+   "category": "hardware",
+   "half": "bottom"
   }
  ],
- "pieds": [
+ "feet": [
   [
    -100.0,
    -78.0
@@ -257,7 +257,7 @@
    78.0
   ]
  ],
- "z_coupe": 52.0,
+ "z_split": 52.0,
  "dimensions": [
   252.0,
   205.0,

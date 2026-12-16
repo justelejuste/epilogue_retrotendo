@@ -1,4 +1,4 @@
-# Versions testées sous Windows 11 avec Python 3.14.3
+# Versions tested on Windows 11 with Python 3.14.3
 build123d>=0.13.0
 numpy>=2.5
 scipy>=1.18

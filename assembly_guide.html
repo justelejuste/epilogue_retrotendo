@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Retrotendo v2: assembly guide</title>
+<style>
+:root { --bg:#f3f4f1; --surface:#fff; --fg:#1d2421; --muted:#5d6762; --line:#d5d9d3; --accent:#e0a800; --mark:#d9480f;
+  --c-power:#d9480f; --c-usb:#1c7ed6; --c-sata:#2f9e44; --c-front:#7048e8; --box:#fff; }
+@media (prefers-color-scheme: dark) { :root { --bg:#141917; --surface:#1c2320; --fg:#e8ece9; --muted:#9aa59f; --line:#2f3a35;
+  --accent:#f2c230; --mark:#ff7a45; --c-power:#ff8a5c; --c-usb:#5aa9f0; --c-sata:#5fc48a; --c-front:#a58bf5; --box:#232b27; color-scheme:dark } }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.55 "Segoe UI",system-ui,sans-serif; padding:24px 16px 60px; }
+.wrap { max-width:1000px; margin:0 auto; }
+h1 { font-size:28px; margin:0 0 6px; } h2 { font-size:21px; margin:34px 0 10px; }
+p.intro { color:var(--muted); margin:0 0 8px; max-width:75ch; }
+.step { background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:16px 18px; margin:16px 0; display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1.1fr); gap:18px; align-items:start; }
+@media (max-width:800px) { .step { grid-template-columns:minmax(0,1fr); } }
+.step img { width:100%; height:auto; border-radius:8px; border:1px solid var(--line); background:#f7f7f4; }
+.step h3 { margin:0 0 8px; font-size:18px; display:flex; gap:10px; align-items:center; }
+.n { font:700 15px Consolas,monospace; color:#fff; background:var(--mark); border-radius:50%; width:30px; height:30px; display:grid; place-items:center; flex:none; }
+ul { margin:6px 0; padding-left:20px; } li { margin:4px 0; }
+.note { border-left:4px solid var(--accent); background:var(--surface); padding:10px 14px; border-radius:0 8px 8px 0; margin:14px 0; }
+table { border-collapse:collapse; width:100%; background:var(--surface); border-radius:8px; overflow:hidden; }
+th, td { text-align:left; padding:7px 10px; border-bottom:1px solid var(--line); font-size:15px; }
+.cab { background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:14px; overflow-x:auto; }
+.cab svg { min-width:760px; width:100%; height:auto; display:block; }
+.b { fill:var(--box); stroke:var(--fg); stroke-width:1.4; } .t { font:13px "Segoe UI",sans-serif; fill:var(--fg); } .ts { font:11px "Segoe UI",sans-serif; fill:var(--muted); }
+.zone { fill:none; stroke:var(--muted); stroke-dasharray:6 4; } .tz { font:700 13px "Segoe UI",sans-serif; fill:var(--muted); }
+.pwr { stroke:var(--c-power); } .usb { stroke:var(--c-usb); } .sata { stroke:var(--c-sata); } .frt { stroke:var(--c-front); }
+.f { fill:none; stroke-width:2.4; }
+.leg span { display:inline-flex; align-items:center; gap:6px; margin-right:16px; font-size:14px; }
+.leg i { width:22px; height:4px; display:inline-block; border-radius:2px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Retrotendo v2: assembly guide</h1>
+<p class="intro">The case has 2 parts: the black bottom and the yellow top. Everything is screwed, except the decorations and the feet, which are glued.
+The images come from the 3D model: the hardware is drawn as simple volumes.</p>
+
+<div class="note"><b>First of all:</b> print plate 5 (test pieces, 1 h) and try each test piece with the real hardware.
+If a test piece doesn't fit, fix the dimension in <code>parameters.py</code> before printing the big parts.</div>
+
+<table>
+<tr><th>Test piece</th><th>What to check</th></tr>
+<tr><td>Keystone</td><td>The socket goes in from the front and its clip locks behind the 2 mm wall. The 3 mm LED fits its hole.</td></tr>
+<tr><td>Button</td><td>The 16 mm button fits, its nut tightens, the black ring sits in its recess.</td></tr>
+<tr><td>Jack and HDMI</td><td>The barrel socket screws into the hole. The HDMI plug goes all the way into the cut-out.</td></tr>
+<tr><td>Insert</td><td>The M3 insert sets with the iron (230 to 240 °C) and holds. An M3 screw head fits the counterbore.</td></tr>
+<tr><td>Rabbet (2 pieces)</td><td>The small "top" piece fits onto the "bottom" piece without forcing and without play: this is how the 2 halves of the case join.</td></tr>
+<tr><td>GB and SN cradles</td><td>The end of each Operator goes in without forcing and without too much play. The USB-C plug passes through the notch.</td></tr>
+</table>
+
+<h2>Assembly</h2>
+
+<div class="step"><img src="guide_images/step1.png" alt="The bottom on its own">
+<div><h3><span class="n">1</span>Prepare the bottom</h3><ul>
+<li>Set <b>5 M3 inserts</b> with the iron in the 5 board standoffs.</li>
+<li>Glue the <b>4 feet</b> in their recesses, under the floor (epoxy or double-sided tape).</li>
+<li>The 4 round wells under the floor are for the closing screws: leave them clear.</li></ul></div></div>
+
+<div class="step"><img src="guide_images/step2.png" alt="The motherboard in the bottom">
+<div><h3><span class="n">2</span>Fit the motherboard</h3><ul>
+<li>First mount the cooler, the RAM and the PicoPSU on the board.</li>
+<li>Turn the cooler so it leaves the 4-pin CPU connector clear.</li>
+<li>Offer the board up with the ports towards the back, engage the ports in their cut-outs, then lay it on the standoffs.</li>
+<li>Screw it down with <b>5 M3 × 6 screws</b>.</li></ul></div></div>
+
+<div class="step"><img src="guide_images/step3.png" alt="Keystone sockets and barrel socket">
+<div><h3><span class="n">3</span>Lower front and rear</h3><ul>
+<li>Push the <b>2 keystone sockets in from the front</b>, clip down, until they click.</li>
+<li>Plug a HOTNOW cable behind each socket (in red on the image: the room for the plug).</li>
+<li>Screw the <b>12 V barrel socket</b> into the round hole at the back, nut on the inside.</li>
+<li>Connect the 4-pin CPU cable. The LEDs, if you use them, push into their 3 holes.</li></ul></div></div>
+
+<div class="step"><img src="guide_images/step4.png" alt="The top upside down">
+<div><h3><span class="n">4</span>Prepare the top, upside down on the table</h3><ul>
+<li>Set <b>12 M3 inserts</b>: 4 in the closing bosses (on the side walls), 4 around the SN cradle, 4 around the GB cradle.</li>
+<li>Glue the <b>decorative panel</b> in its recess in the front, and the <b>black ring</b> around the button hole.</li>
+<li>Fit the <b>power button</b> from the front, tighten its nut, then glue the lightning-bolt cap onto the button.</li></ul></div></div>
+
+<div class="step"><img src="guide_images/step5.png" alt="The Operators in their cradles">
+<div><h3><span class="n">5</span>Fit the Operators</h3><ul>
+<li>Lay each Operator in its cradle, <b>cartridge slot towards the roof</b>, <b>USB-C socket towards the back</b>.</li>
+<li>Connect the USB-C cables: each plug passes through a notch in the cradle (in red: the room kept clear).</li></ul></div></div>
+
+<div class="step"><img src="guide_images/step6.png" alt="The support plates">
+<div><h3><span class="n">6</span>Support plates, SSD and hub</h3><ul>
+<li>On the bench, slide the <b>SSD</b> between the rails of the large plate, connector towards the middle of the console, and fix it with <b>2 M3 × 5 screws</b> through the slots of the rear rail.</li>
+<li>Stick the <b>hub</b> with Velcro between the small rails of the small plate.</li>
+<li>Screw each plate under its cradle with <b>4 M3 × 8 screws</b>: the Operators are now held in place.</li>
+<li>Plug the 2 USB-C cables into the hub.</li></ul></div></div>
+
+<div class="step"><img src="guide_images/step7.png" alt="Closing">
+<div><h3><span class="n">7</span>Wire up and close</h3><ul>
+<li>Stand the top on its edge next to the bottom, to connect what runs from one half to the other (see the wiring diagram):
+SATA data and power to the SSD, hub to the board, 2 HOTNOW cables to the hub, button to PWR_SW.</li>
+<li>Leave about 15 cm of slack on these cables, so the console can be opened again.</li>
+<li>Fold the top down onto the bottom: the lip of the bottom fits inside the top.</li>
+<li>Turn the console over and close it with <b>4 M3 × 16 or M3 × 20 screws</b> in the wells of the floor.</li></ul></div></div>
+
+<div class="step"><img src="guide_images/closing_section.png" alt="Cross-section of a closing column">
+<div><h3>How the top holds on the bottom</h3><ul>
+<li><b>The rabbet</b> centres the 2 halves: the lip of the bottom goes 3 mm into the top, all the way round.</li>
+<li><b>4 M3 × 16 or M3 × 20 screws</b> (never more than 23 mm) clamp them. Each screw goes in through a well under the floor, passes through a column of the bottom, and screws into a brass insert set in a boss of the top.</li>
+<li>The 4 columns stand against the side walls, in the 8.5 mm left free to the left and right of the board: 2 on the left, 2 on the right.</li>
+<li>Under the console, the 4 small holes near the edges are these wells. The 4 large round recesses are for the feet.</li></ul></div></div>
+
+<div class="step"><img src="guide_images/closing_screws.png" alt="Screw length, holes to check and drill guides">
+<div><h3>If a screw seems too short</h3><ul>
+<li>Without the top, slide an M3 × 16 screw into each well: its tip should stick out about 6 mm above the column (10 mm for an M3 × 20).</li>
+<li>If the tip doesn't come out, the hole is filled in. This can happen on a bottom printed before the evening of 30/11/2026.</li>
+<li>Reopen it with the guide from <code>Export/Drill_guides_P1S.3mf</code> and a 3.5 mm drill bit.</li></ul></div></div>
+
+<div class="step"><img src="guide_images/screwdriver.png" alt="Thin screwdriver, with or without a spacer">
+<div><h3>Reaching the screws at the bottom of the wells</h3><ul>
+<li>The head of a countersunk M3 × 20 sits 38 mm deep, in a 6.2 mm well. Use a <b>PH1 Phillips screwdriver with a shaft of 6 mm at most</b>, at least 45 mm long.</li>
+<li>A screw longer than 20 mm needs a printed <b>spacer</b> (<code>Export/Screw_spacers_P1S.3mf</code>). Without it, the screw hits the bottom and clamps nothing.</li></ul></div></div>
+
+<div class="note"><b>Nothing to glue on the roof:</b> since 30/11/2026, the yellow and black plate of the top is printed as a single part with the top.</div>
+
+<h2>Wiring diagram</h2>
+<p class="leg"><span><i style="background:var(--c-power)"></i>Power</span><span><i style="background:var(--c-usb)"></i>USB</span>
+<span><i style="background:var(--c-sata)"></i>SATA data</span><span><i style="background:var(--c-front)"></i>Front panel</span></p>
+<div class="cab">
+<svg viewBox="0 0 900 560" role="img" aria-label="Wiring diagram of the console">
+<rect class="zone" x="20" y="20" width="860" height="220" rx="10"/><text class="tz" x="34" y="42">TOP (yellow)</text>
+<rect class="zone" x="20" y="290" width="860" height="250" rx="10"/><text class="tz" x="34" y="312">BOTTOM (black)</text>
+<text class="ts" x="450" y="270" text-anchor="middle">cables running from one half to the other: leave 15 cm of slack</text>
+
+<rect class="b" x="60" y="70" width="150" height="50" rx="6"/><text class="t" x="135" y="100" text-anchor="middle">SN Operator</text>
+<rect class="b" x="60" y="150" width="150" height="50" rx="6"/><text class="t" x="135" y="180" text-anchor="middle">GB Operator</text>
+<rect class="b" x="330" y="105" width="150" height="60" rx="6"/><text class="t" x="405" y="132" text-anchor="middle">USB hub</text><text class="ts" x="405" y="150" text-anchor="middle">under the GB</text>
+<rect class="b" x="590" y="70" width="130" height="50" rx="6"/><text class="t" x="655" y="100" text-anchor="middle">SSD</text>
+<rect class="b" x="760" y="150" width="100" height="50" rx="6"/><text class="t" x="810" y="172" text-anchor="middle">Power</text><text class="ts" x="810" y="188" text-anchor="middle">button</text>
+
+<rect class="b" x="270" y="340" width="400" height="150" rx="8"/><text class="t" x="470" y="364" text-anchor="middle">B250C motherboard</text>
+<rect class="b" x="290" y="390" width="90" height="34" rx="4"/><text class="ts" x="335" y="411" text-anchor="middle">F_USB2</text>
+<rect class="b" x="395" y="390" width="80" height="34" rx="4"/><text class="ts" x="435" y="411" text-anchor="middle">SATA</text>
+<rect class="b" x="490" y="390" width="80" height="34" rx="4"/><text class="ts" x="530" y="411" text-anchor="middle">PWR_SW</text>
+<rect class="b" x="585" y="390" width="70" height="34" rx="4"/><text class="ts" x="620" y="411" text-anchor="middle">CPU 4-pin</text>
+<rect class="b" x="520" y="440" width="135" height="40" rx="4"/><text class="ts" x="587" y="464" text-anchor="middle">24-pin + PicoPSU</text>
+<rect class="b" x="60" y="350" width="130" height="44" rx="6"/><text class="t" x="125" y="377" text-anchor="middle">Keystone 1</text>
+<rect class="b" x="60" y="410" width="130" height="44" rx="6"/><text class="t" x="125" y="437" text-anchor="middle">Keystone 2</text>
+<rect class="b" x="740" y="440" width="120" height="44" rx="6"/><text class="t" x="800" y="460" text-anchor="middle">12 V socket</text><text class="ts" x="800" y="476" text-anchor="middle">LEICKE brick</text>
+<rect class="b" x="60" y="480" width="130" height="40" rx="6"/><text class="ts" x="125" y="504" text-anchor="middle">LEDs (optional)</text>
+
+<path class="f usb" d="M210 95 C270 95 270 125 330 125"/><text class="ts" x="250" y="88">USB-C</text>
+<path class="f usb" d="M210 175 C270 175 270 145 330 145"/><text class="ts" x="250" y="192">USB-C</text>
+<path class="f usb" d="M190 372 C240 372 240 230 350 165"/><path class="f usb" d="M190 432 C260 432 270 250 370 165"/>
+<text class="ts" x="196" y="330">2 HOTNOW 30 cm cables</text>
+<path class="f usb" d="M405 165 C405 280 335 300 335 390"/><text class="ts" x="345" y="330">9-pin adapter</text>
+<path class="f sata" d="M640 120 C640 260 435 280 435 390"/><text class="ts" x="560" y="240">SATA data</text>
+<path class="f pwr" d="M680 120 C700 300 640 420 640 440"/><text class="ts" x="700" y="250">SATA power (PicoPSU)</text>
+<path class="f pwr" d="M620 440 L620 424"/>
+<path class="f pwr" d="M740 462 L655 462"/>
+<path class="f frt" d="M810 200 C810 300 530 300 530 390"/><text class="ts" x="760" y="330">2 wires</text>
+<path class="f frt" d="M190 500 C400 530 500 520 512 424"/>
+</svg>
+</div>
+<ul>
+<li><b>Power</b>: LEICKE brick → barrel socket → PicoPSU on the 24-pin connector. One half of the 4+4 cable on the 4-pin CPU connector. The PicoPSU's SATA plug goes to the SSD.</li>
+<li><b>USB</b>: the 2 Operators and the 2 keystone sockets go to the hub. The hub goes to <code>F_USB2</code> through the 9-pin adapter.</li>
+<li><b>Front panel</b>: the button goes to PWR_SW, with the cable of the board's original small button. The LEDs go to PLED and HDLED.</li>
+</ul>
+<p><img src="guide_images/F_USB2_wiring.png" alt="Connecting the hub adapter to F_USB2" style="width:100%;height:auto;border-radius:8px;border:1px solid var(--line)"></p>
+</div>
+</body>
+</html>

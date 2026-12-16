@@ -1,0 +1,9 @@
+* text=auto
+*.py text eol=lf
+*.md text eol=lf
+*.html text eol=lf
+*.stl binary
+*.3mf binary
+*.png binary
+*.step -text -diff
+*.config -text -diff

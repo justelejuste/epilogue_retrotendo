@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Retrotendo v2 : plan de montage</title>
+<style>
+:root { --bg:#f3f4f1; --surface:#fff; --fg:#1d2421; --muted:#5d6762; --line:#d5d9d3; --accent:#e0a800; --mark:#d9480f;
+  --c-alim:#d9480f; --c-usb:#1c7ed6; --c-sata:#2f9e44; --c-facade:#7048e8; --boite:#fff; }
+@media (prefers-color-scheme: dark) { :root { --bg:#141917; --surface:#1c2320; --fg:#e8ece9; --muted:#9aa59f; --line:#2f3a35;
+  --accent:#f2c230; --mark:#ff7a45; --c-alim:#ff8a5c; --c-usb:#5aa9f0; --c-sata:#5fc48a; --c-facade:#a58bf5; --boite:#232b27; color-scheme:dark } }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.55 "Segoe UI",system-ui,sans-serif; padding:24px 16px 60px; }
+.wrap { max-width:1000px; margin:0 auto; }
+h1 { font-size:28px; margin:0 0 6px; } h2 { font-size:21px; margin:34px 0 10px; }
+p.intro { color:var(--muted); margin:0 0 8px; max-width:75ch; }
+.etape { background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:16px 18px; margin:16px 0; display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1.1fr); gap:18px; align-items:start; }
+@media (max-width:800px) { .etape { grid-template-columns:minmax(0,1fr); } }
+.etape img { width:100%; height:auto; border-radius:8px; border:1px solid var(--line); background:#f7f7f4; }
+.etape h3 { margin:0 0 8px; font-size:18px; display:flex; gap:10px; align-items:center; }
+.n { font:700 15px Consolas,monospace; color:#fff; background:var(--mark); border-radius:50%; width:30px; height:30px; display:grid; place-items:center; flex:none; }
+ul { margin:6px 0; padding-left:20px; } li { margin:4px 0; }
+.note { border-left:4px solid var(--accent); background:var(--surface); padding:10px 14px; border-radius:0 8px 8px 0; margin:14px 0; }
+table { border-collapse:collapse; width:100%; background:var(--surface); border-radius:8px; overflow:hidden; }
+th, td { text-align:left; padding:7px 10px; border-bottom:1px solid var(--line); font-size:15px; }
+.cab { background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:14px; overflow-x:auto; }
+.cab svg { min-width:760px; width:100%; height:auto; display:block; }
+.b { fill:var(--boite); stroke:var(--fg); stroke-width:1.4; } .t { font:13px "Segoe UI",sans-serif; fill:var(--fg); } .ts { font:11px "Segoe UI",sans-serif; fill:var(--muted); }
+.zone { fill:none; stroke:var(--muted); stroke-dasharray:6 4; } .tz { font:700 13px "Segoe UI",sans-serif; fill:var(--muted); }
+.alim { stroke:var(--c-alim); } .usb { stroke:var(--c-usb); } .sata { stroke:var(--c-sata); } .fac { stroke:var(--c-facade); }
+.f { fill:none; stroke-width:2.4; }
+.leg span { display:inline-flex; align-items:center; gap:6px; margin-right:16px; font-size:14px; }
+.leg i { width:22px; height:4px; display:inline-block; border-radius:2px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Retrotendo v2 : plan de montage</h1>
+<p class="intro">La coque a 2 pièces : le dessous noir et le dessus jaune. Tout se visse, sauf les décors et les pieds qui se collent.
+Les images viennent du modèle 3D : le matériel y est dessiné en volumes simples.</p>
+
+<div class="note"><b>Avant tout :</b> imprime le plateau 5 (coupons de test, 1 h) et essaie chaque coupon avec le vrai matériel.
+Si un coupon ne va pas, corrige la cote dans <code>parametres.py</code> avant d'imprimer les grosses pièces.</div>
+
+<table>
+<tr><th>Coupon</th><th>Ce qu'il faut vérifier</th></tr>
+<tr><td>Keystone</td><td>La prise entre par l'avant et son clip se verrouille derrière la paroi de 2 mm. La LED de 3 mm entre dans son trou.</td></tr>
+<tr><td>Bouton</td><td>Le bouton Ø 16 passe, son écrou se serre, la bague noire entre dans son logement.</td></tr>
+<tr><td>Jack et HDMI</td><td>Le jack se visse dans le trou. La fiche HDMI s'enfonce à fond dans la découpe.</td></tr>
+<tr><td>Insert</td><td>L'insert M3 se pose au fer (230 à 240 °C) et tient. Une tête de vis M3 entre dans le lamage.</td></tr>
+<tr><td>Feuillure (2 pièces)</td><td>Le petit bout « haut » s'emboîte sur le bout « bas » sans forcer et sans jouer : c'est l'assemblage des 2 moitiés de la coque.</td></tr>
+<tr><td>Berceaux GB et SN</td><td>Le bout de chaque Operator entre sans forcer, sans jeu excessif. La fiche USB-C passe dans l'encoche.</td></tr>
+</table>
+
+<h2>Montage</h2>
+
+<div class="etape"><img src="plan_images/etape1.png" alt="Le dessous seul">
+<div><h3><span class="n">1</span>Préparer le dessous</h3><ul>
+<li>Pose <b>5 inserts M3</b> au fer dans les 5 entretoises de la carte.</li>
+<li>Colle les <b>4 pieds</b> dans leurs logements, sous le fond (époxy ou double-face).</li>
+<li>Les 4 puits ronds sous le fond sont ceux des vis de fermeture : laisse-les libres.</li></ul></div></div>
+
+<div class="etape"><img src="plan_images/etape2.png" alt="La carte mère dans le dessous">
+<div><h3><span class="n">2</span>Poser la carte mère</h3><ul>
+<li>Monte d'abord sur la carte le ventirad, la RAM et la PicoPSU.</li>
+<li>Oriente le ventirad pour dégager le connecteur 4 broches du processeur.</li>
+<li>Présente la carte les ports vers l'arrière, engage les ports dans leurs découpes, puis pose-la sur les entretoises.</li>
+<li>Visse-la avec <b>5 vis M3 × 6</b>.</li></ul></div></div>
+
+<div class="etape"><img src="plan_images/etape3.png" alt="Prises keystone et jack">
+<div><h3><span class="n">3</span>Façade basse et arrière</h3><ul>
+<li>Enfonce les <b>2 prises keystone par l'avant</b>, clip en bas, jusqu'au clic.</li>
+<li>Branche un câble HOTNOW derrière chaque prise (en rouge sur l'image : la place de la fiche).</li>
+<li>Visse la <b>prise jack 12 V</b> dans le trou rond de l'arrière, écrou à l'intérieur.</li>
+<li>Branche le câble 4 broches du processeur. Les LED, si tu en mets, se poussent dans leurs 3 trous.</li></ul></div></div>
+
+<div class="etape"><img src="plan_images/etape4.png" alt="Le dessus retourné">
+<div><h3><span class="n">4</span>Préparer le dessus, retourné sur la table</h3><ul>
+<li>Pose <b>12 inserts M3</b> : 4 dans les bossages de fermeture (sur les parois de côté), 4 autour du berceau du SN, 4 autour du berceau du GB.</li>
+<li>Colle le <b>panneau décor</b> dans son logement de la façade, et la <b>bague noire</b> autour du trou du bouton.</li>
+<li>Monte le <b>bouton Power</b> par l'avant, serre son écrou, puis colle le capuchon à l'éclair sur le bouton.</li></ul></div></div>
+
+<div class="etape"><img src="plan_images/etape5.png" alt="Les Operators dans les berceaux">
+<div><h3><span class="n">5</span>Poser les Operators</h3><ul>
+<li>Pose chaque Operator dans son berceau, <b>fente des cartouches vers le toit</b>, <b>prise USB-C vers l'arrière</b>.</li>
+<li>Branche les câbles USB-C : chaque fiche passe dans une encoche du berceau (en rouge : la place gardée libre).</li></ul></div></div>
+
+<div class="etape"><img src="plan_images/etape6.png" alt="Les plaques support">
+<div><h3><span class="n">6</span>Plaques support, SSD et hub</h3><ul>
+<li>Sur l'établi, glisse le <b>SSD</b> entre les rails de la grande plaque, connecteur du côté du milieu de la console, et fixe-le avec <b>2 vis M3 × 5</b> par les fentes du rail arrière.</li>
+<li>Colle le <b>hub</b> avec du velcro entre les petits rails de la petite plaque.</li>
+<li>Visse chaque plaque sous son berceau avec <b>4 vis M3 × 8</b> : les Operators sont maintenant tenus.</li>
+<li>Branche les 2 câbles USB-C sur le hub.</li></ul></div></div>
+
+<div class="etape"><img src="plan_images/etape7.png" alt="Fermeture">
+<div><h3><span class="n">7</span>Câbler et fermer</h3><ul>
+<li>Pose le dessus sur la tranche, à côté du dessous, pour brancher ce qui passe d'une moitié à l'autre (voir le schéma de câblage) :
+SATA de données et d'alimentation vers le SSD, hub vers la carte, 2 câbles HOTNOW vers le hub, bouton vers PWR_SW.</li>
+<li>Garde environ 15 cm de mou sur ces câbles, pour pouvoir rouvrir la console.</li>
+<li>Rabats le dessus sur le dessous : la lèvre du dessous entre dans le dessus.</li>
+<li>Retourne la console et ferme avec <b>4 vis M3 × 16 ou M3 × 20</b> dans les puits du fond.</li></ul></div></div>
+
+<div class="etape"><img src="plan_images/fermeture_coupe.png" alt="Coupe d'une colonne de fermeture">
+<div><h3>Comment le dessus tient sur le dessous</h3><ul>
+<li><b>La feuillure</b> centre les 2 moitiés : la lèvre du dessous entre de 3 mm dans le dessus, sur tout le tour.</li>
+<li><b>4 vis M3 × 16 ou M3 × 20</b> (jamais plus de 23 mm) les serrent. Chaque vis entre par un puits sous le fond, traverse une colonne du dessous, et se visse dans un insert en laiton posé dans un bossage du dessus.</li>
+<li>Les 4 colonnes sont contre les parois de côté, dans les 8,5 mm libres à gauche et à droite de la carte : 2 à gauche, 2 à droite.</li>
+<li>Sous la console, les 4 petits trous près des bords sont ces puits. Les 4 grands creux ronds sont les logements des pieds.</li></ul></div></div>
+
+<div class="etape"><img src="plan_images/vis_fermeture.png" alt="Longueur des vis, trous à vérifier et guides de perçage">
+<div><h3>Si une vis semble trop courte</h3><ul>
+<li>Sans le dessus, glisse une vis M3 × 16 dans chaque puits : sa pointe doit dépasser d'environ 6 mm au-dessus de la colonne (10 mm pour une M3 × 20).</li>
+<li>Si la pointe ne ressort pas, le trou est bouché. C'est possible sur un dessous imprimé avant le 30/11/2026 au soir.</li>
+<li>Rouvre-le avec le guide de <code>Export/Guides_percage_P1S.3mf</code> et un foret de 3,5 mm.</li></ul></div></div>
+
+<div class="etape"><img src="plan_images/vis_tournevis.png" alt="Tournevis fin, avec ou sans entretoise">
+<div><h3>Atteindre les vis au fond des puits</h3><ul>
+<li>La tête d'une M3 × 20 fraisée est à 38 mm de profondeur, dans un puits de 6,2 mm. Prends un tournevis cruciforme <b>PH1 à tige de 6 mm au maximum</b>, d'au moins 45 mm de long.</li>
+<li>Une vis plus longue que 20 mm a besoin d'une <b>entretoise</b> imprimée (<code>Export/Entretoises_vis_P1S.3mf</code>). Sans elle, la vis bute au fond et ne serre rien.</li></ul></div></div>
+
+<div class="note"><b>Rien à coller sur le toit :</b> depuis le 30/11/2026, la plaque jaune et noire du dessus est imprimée en une seule pièce avec le dessus.</div>
+
+<h2>Schéma de câblage</h2>
+<p class="leg"><span><i style="background:var(--c-alim)"></i>Alimentation</span><span><i style="background:var(--c-usb)"></i>USB</span>
+<span><i style="background:var(--c-sata)"></i>SATA données</span><span><i style="background:var(--c-facade)"></i>Façade</span></p>
+<div class="cab">
+<svg viewBox="0 0 900 560" role="img" aria-label="Schéma de câblage de la console">
+<rect class="zone" x="20" y="20" width="860" height="220" rx="10"/><text class="tz" x="34" y="42">DESSUS (jaune)</text>
+<rect class="zone" x="20" y="290" width="860" height="250" rx="10"/><text class="tz" x="34" y="312">DESSOUS (noir)</text>
+<text class="ts" x="450" y="270" text-anchor="middle">câbles qui passent d'une moitié à l'autre : garder 15 cm de mou</text>
+
+<rect class="b" x="60" y="70" width="150" height="50" rx="6"/><text class="t" x="135" y="100" text-anchor="middle">SN Operator</text>
+<rect class="b" x="60" y="150" width="150" height="50" rx="6"/><text class="t" x="135" y="180" text-anchor="middle">GB Operator</text>
+<rect class="b" x="330" y="105" width="150" height="60" rx="6"/><text class="t" x="405" y="132" text-anchor="middle">Hub USB</text><text class="ts" x="405" y="150" text-anchor="middle">sous le GB</text>
+<rect class="b" x="590" y="70" width="130" height="50" rx="6"/><text class="t" x="655" y="100" text-anchor="middle">SSD</text>
+<rect class="b" x="760" y="150" width="100" height="50" rx="6"/><text class="t" x="810" y="172" text-anchor="middle">Bouton</text><text class="ts" x="810" y="188" text-anchor="middle">Power</text>
+
+<rect class="b" x="270" y="340" width="400" height="150" rx="8"/><text class="t" x="470" y="364" text-anchor="middle">Carte mère B250C</text>
+<rect class="b" x="290" y="390" width="90" height="34" rx="4"/><text class="ts" x="335" y="411" text-anchor="middle">F_USB2</text>
+<rect class="b" x="395" y="390" width="80" height="34" rx="4"/><text class="ts" x="435" y="411" text-anchor="middle">SATA</text>
+<rect class="b" x="490" y="390" width="80" height="34" rx="4"/><text class="ts" x="530" y="411" text-anchor="middle">PWR_SW</text>
+<rect class="b" x="585" y="390" width="70" height="34" rx="4"/><text class="ts" x="620" y="411" text-anchor="middle">CPU 4 br.</text>
+<rect class="b" x="520" y="440" width="135" height="40" rx="4"/><text class="ts" x="587" y="464" text-anchor="middle">24 broches + PicoPSU</text>
+<rect class="b" x="60" y="350" width="130" height="44" rx="6"/><text class="t" x="125" y="377" text-anchor="middle">Keystone 1</text>
+<rect class="b" x="60" y="410" width="130" height="44" rx="6"/><text class="t" x="125" y="437" text-anchor="middle">Keystone 2</text>
+<rect class="b" x="740" y="440" width="120" height="44" rx="6"/><text class="t" x="800" y="460" text-anchor="middle">Jack 12 V</text><text class="ts" x="800" y="476" text-anchor="middle">bloc LEICKE</text>
+<rect class="b" x="60" y="480" width="130" height="40" rx="6"/><text class="ts" x="125" y="504" text-anchor="middle">LED (facultatif)</text>
+
+<path class="f usb" d="M210 95 C270 95 270 125 330 125"/><text class="ts" x="250" y="88">USB-C</text>
+<path class="f usb" d="M210 175 C270 175 270 145 330 145"/><text class="ts" x="250" y="192">USB-C</text>
+<path class="f usb" d="M190 372 C240 372 240 230 350 165"/><path class="f usb" d="M190 432 C260 432 270 250 370 165"/>
+<text class="ts" x="196" y="330">2 câbles HOTNOW 30 cm</text>
+<path class="f usb" d="M405 165 C405 280 335 300 335 390"/><text class="ts" x="345" y="330">adaptateur 9 broches</text>
+<path class="f sata" d="M640 120 C640 260 435 280 435 390"/><text class="ts" x="560" y="240">SATA données</text>
+<path class="f alim" d="M680 120 C700 300 640 420 640 440"/><text class="ts" x="700" y="250">SATA alim. (PicoPSU)</text>
+<path class="f alim" d="M620 440 L620 424"/>
+<path class="f alim" d="M740 462 L655 462"/>
+<path class="f fac" d="M810 200 C810 300 530 300 530 390"/><text class="ts" x="760" y="330">2 fils</text>
+<path class="f fac" d="M190 500 C400 530 500 520 512 424"/>
+</svg>
+</div>
+<ul>
+<li><b>Alimentation</b> : bloc LEICKE → jack → PicoPSU sur le 24 broches. Une moitié du câble 4+4 sur la prise 4 broches du processeur. La prise SATA de la PicoPSU va au SSD.</li>
+<li><b>USB</b> : les 2 Operators et les 2 prises keystone vont au hub. Le hub va sur <code>F_USB2</code> par l'adaptateur 9 broches.</li>
+<li><b>Façade</b> : le bouton va sur PWR_SW, avec le câble du petit bouton d'origine. Les LED vont sur PLED et HDLED.</li>
+</ul>
+</div>
+</body>
+</html>

@@ -1,0 +1,7 @@
+# Versions testées sous Windows 11 avec Python 3.14.3
+build123d>=0.13.0
+numpy>=2.5
+scipy>=1.18
+pillow>=13.0
+opencv-python-headless>=5.1
+matplotlib>=3.11
